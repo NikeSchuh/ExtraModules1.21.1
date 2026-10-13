@@ -3,11 +3,9 @@ package de.nike.extramodules2.entities.projectiles;
 import com.brandon3055.brandonscore.api.TechLevel;
 import com.brandon3055.brandonscore.network.BCoreNetwork;
 import com.brandon3055.draconicevolution.DEConfig;
-import com.brandon3055.draconicevolution.entity.projectile.DraconicArrowEntity;
-import com.brandon3055.draconicevolution.init.DEContent;
 import com.brandon3055.draconicevolution.init.DEDamage;
-import de.nike.extramodules2.entities.EMEntities;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -15,6 +13,9 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -51,6 +52,11 @@ public class DraconicBulletEntity extends AbstractArrow {
     public DraconicBulletEntity(EntityType<? extends DraconicBulletEntity> entityType, Level level) {
         super(entityType, level);
         this.noCulling = true;
+    }
+
+    @Override
+    public CompoundTag saveWithoutId(CompoundTag compound) {
+        return super.saveWithoutId(compound);
     }
 
     public void tick() {
@@ -99,10 +105,13 @@ public class DraconicBulletEntity extends AbstractArrow {
 
         boolean crit = level.random.nextFloat() < getCritChance();
         double damage = getBaseDamage();
-        if(crit) damage += getCritDamage();
+        if(crit) {
+            damage *= getCritDamage();
+            level.playSound(null, blockPosition(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1.0F, 0.8F);
+        }
 
         if(getFireTicks() > 0) {
-            entity.setRemainingFireTicks(getFireTicks() / 20);
+            entity.igniteForTicks(getFireTicks());
         }
 
         damage(entity, source, (float) damage);

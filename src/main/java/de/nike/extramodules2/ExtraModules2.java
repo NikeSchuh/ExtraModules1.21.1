@@ -10,6 +10,7 @@ import com.brandon3055.draconicevolution.api.modules.lib.ModuleHostImpl;
 import com.brandon3055.draconicevolution.integration.equipment.IDEEquipment;
 import com.brandon3055.draconicevolution.items.equipment.IModularEnergyItem;
 import com.brandon3055.draconicevolution.items.equipment.IModularItem;
+import de.nike.extramodules2.blocks.EMBlocks;
 import de.nike.extramodules2.entities.EMEntities;
 import de.nike.extramodules2.entities.EMLootModifierCodecs;
 import de.nike.extramodules2.items.EMItemData;
@@ -68,6 +69,11 @@ public class ExtraModules2 {
                 EMItems.ITEMS.getEntries().forEach(itemDeferredHolder -> {
                     output.accept(itemDeferredHolder.get());
                 }); //
+
+                EMBlocks.BLOCKS.getEntries().forEach(entry -> {
+                    output.accept(entry.get());
+                });
+
             }).build());
 
 
@@ -83,6 +89,7 @@ public class ExtraModules2 {
         EMModules.init(modEventBus);
         EMEntities.register(modEventBus);
         EMItems.init(modEventBus);
+        EMBlocks.init(modEventBus);
         EMMobEffects.init(modEventBus);
         EMSounds.init(modEventBus);
         EMPotions.init(modEventBus);

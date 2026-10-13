@@ -2,7 +2,10 @@ package de.nike.extramodules2.modules.entities;
 
 import codechicken.lib.gui.modular.elements.GuiElement;
 import codechicken.lib.gui.modular.lib.GuiRender;
+import codechicken.lib.gui.modular.sprite.Material;
+import codechicken.lib.render.buffer.TransformingVertexConsumer;
 import com.brandon3055.brandonscore.api.BCStreamCodec;
+import com.brandon3055.brandonscore.api.TechLevel;
 import com.brandon3055.draconicevolution.api.config.BooleanProperty;
 import com.brandon3055.draconicevolution.api.config.ConfigProperty;
 import com.brandon3055.draconicevolution.api.modules.Module;
@@ -14,7 +17,6 @@ import com.brandon3055.draconicevolution.init.DEModules;
 import com.brandon3055.draconicevolution.init.ItemData;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import de.nike.extramodules2.ExtraModules2;
 import de.nike.extramodules2.items.EMItemData;
 import de.nike.extramodules2.modules.data.OxygenStorageData;
 import de.nike.extramodules2.utils.ColorUtil;
@@ -37,6 +39,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.fml.Logging;
 import net.neoforged.fml.util.thread.EffectiveSide;
+import org.joml.Matrix4f;
 
 import java.text.DecimalFormat;
 import java.util.List;
@@ -158,6 +161,30 @@ public class OxygenEntity extends ModuleEntity {
         super.renderModule(parent, render, x, y, width, height, mouseX, mouseY, renderStack, partialTicks);
         if (renderStack) return;
         OxygenStorageData storageData =(OxygenStorageData) module.getData();
+
+     /*/   if(storageData.isCosmic()) {
+            RenderSystem.enableBlend();
+            GuiGraphics graphics = render.guiGraphicsWrapper();
+            Matrix4f matrix = graphics.pose().last().pose();
+            ShaderInstance shaderInstance = EMShaders.galaxyShader;
+
+            shaderInstance.getUniform("time").set(ClientTickHandler.time / 60F);
+            shaderInstance.getUniform("resolution").set((float) Minecraft.getInstance().getWindow().getWidth(), (float) Minecraft.getInstance().getWindow().getHeight());
+            float baseValue = ClientTickHandler.time;
+            shaderInstance.getUniform("colorSettings").set((float) (((Math.sin(baseValue * 0.25F) + 1.0F) / 2.0F) * 0.5F),
+                    (float) (((Math.sin(baseValue + 0.5F) + 1.0F) / 2.0F) * 0.5F),
+                    (float) (((Math.sin(baseValue * 1.1F) + 1.0F) / 2.0F) * 0.5F),
+                    (float) (((Math.sin(baseValue * 1.5F) + 1.0F) / 2.0F) * 0.5F));
+            shaderInstance.getUniform("offset").set(0, 0, 0F);
+
+
+            BufferBuilder builder = RenderHelper.setupRectangle(EMShaders.galaxyShader);
+            RenderHelper.rectangleWH(builder, matrix, x, y, width, height, ColorUtil.generateColor(0.5F, 0F, 0.5f, 1.0F));
+            RenderHelper.endRectangleShader(builder);
+        }/*/
+
+       // render.rect(x, y, width, height, ColorUtil.generateColor(0F, 0F, 0F, 0.5F));
+
         double currentProgress = oxygenStored / Math.max(1D, storageData.getOxygenCapacity());
         progress = NikesMath.lerp(progress, currentProgress, 0.070f);
         if(progress >= 0.999D) return;

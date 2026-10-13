@@ -43,11 +43,13 @@ public class DraconicLightningChain extends Entity {
 
     public void setStartEntity(Entity startEntity) {
         this.start = startEntity;
+        if(startEntity == null) return;
         this.startId = startEntity.getId();
     }
 
     public void setEndEntity(Entity endEntity) {
         this.end = endEntity;
+        if(endEntity == null) return;
         this.endId = endEntity.getId();
     }
 
@@ -86,8 +88,6 @@ public class DraconicLightningChain extends Entity {
             if(tickCount % 2 == 0) {
                 lightningSeed++;
             }
-
-            ExtraModules2.LOGGER.info(getId() + " " +start.position());
 
             if(start == null || end == null || start.isRemoved() ||end.isRemoved()) {
                 ExtraModules2.LOGGER.info("Removing draconic chain due to invalid start or end entity.");

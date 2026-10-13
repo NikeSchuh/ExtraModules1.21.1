@@ -28,7 +28,6 @@ import de.nike.extramodules2.client.sounds.EMSounds;
 import de.nike.extramodules2.utils.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -38,6 +37,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.api.distmarker.Dist;
@@ -167,7 +167,7 @@ public class DefenseBrainEntity extends ModuleEntity {
                 }
             } else {
                 ClientLevel clientWorld = (ClientLevel) moduleContext.getEntity().level();
-                if (moduleContext.getEntity() instanceof LocalPlayer localPlayer) {
+                if (moduleContext.getEntity() instanceof Player localPlayer) {
                     if (isInRageMode()) {
 
                         if (localPlayer.tickCount % 5 == 0) {
@@ -195,8 +195,8 @@ public class DefenseBrainEntity extends ModuleEntity {
     }
 
     public void chainLightning(ServerPlayer damager, LivingEntity origin, ServerLevel serverLevel, final float range, float damage, int remainingStrikes, List<LivingEntity> blackList) {
-        remainingStrikes--;
-        if(remainingStrikes == 0) return;
+        int newStrikeNum = remainingStrikes-1;
+        if(newStrikeNum <= 0) return;
 
         blackList.add(origin);
 
@@ -234,7 +234,8 @@ public class DefenseBrainEntity extends ModuleEntity {
 
             serverLevel.playSound(null, target.blockPosition(), EMSounds.DRACONIC_LIGHTNING_CHAIN_ZAP.get(), SoundSource.HOSTILE, 0.5F, (float) (0.5f + Math.random()));
             target.hurt(EMDamageTypes.playerDraconicLightning(serverLevel, damager, target), damage);
-            chainLightning(damager, target, serverLevel, range, damage, remainingStrikes, blackList);
+            chainLightning(damager, target, serverLevel, range, damage, newStrikeNum, blackList);
+            break;
         }
 
 
@@ -243,12 +244,8 @@ public class DefenseBrainEntity extends ModuleEntity {
     public void rageTick(ServerPlayer playerEntity, DefenseBrainData data, StackModuleContext moduleContext) {
         if(playerEntity.tickCount % 20 == 0) {
             ServerLevel serverLevel = playerEntity.serverLevel();
+
             float range = data.getLightningJumpRange();
-            AABB axisAlignedBB = new AABB(playerEntity.position().add(range, range / 2, range), playerEntity.position().subtract(range, range / 2, range));
-
-            List<LivingEntity> livingEntities = serverLevel.getEntitiesOfClass(LivingEntity.class, axisAlignedBB);
-            livingEntities.sort(Comparator.comparing(l -> l.blockPosition().distSqr(playerEntity.blockPosition())));
-
             float damage = ModuleHostFinder.unsafeGet(moduleContext.getStack()).getModuleData(EMModuleTypes.DEFENSE_MODULE, new DefenseData(1.0F)).getDamage();
 
             chainLightning(playerEntity, playerEntity, serverLevel, range, damage, data.getMaximumJumpTargets(), new ArrayList<>());
@@ -336,7 +333,7 @@ public class DefenseBrainEntity extends ModuleEntity {
         super.onInstalled(context);
         currentPosition = null;
         if (context instanceof StackModuleContext moduleContext) {
-            if (moduleContext.getEntity() instanceof LocalPlayer player) {
+            if (moduleContext.getEntity() instanceof Player player) {
                 player.playSound(SoundEvents.ELDER_GUARDIAN_DEATH, 1f, 0.5f);
             }
         }

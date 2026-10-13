@@ -7,7 +7,13 @@ public class OxygenStorageData implements ModuleData<OxygenStorageData> {
     private final int oxygenCapacity;
     private final int oxygenRefillRate;
 
+
     public OxygenStorageData(int oxygenStored, int oxygenRefillRate) {
+        this.oxygenCapacity = oxygenStored;
+        this.oxygenRefillRate = oxygenRefillRate;
+    }
+
+    public OxygenStorageData(int oxygenStored, int oxygenRefillRate, boolean cosmic) {
         this.oxygenCapacity = oxygenStored;
         this.oxygenRefillRate = oxygenRefillRate;
     }

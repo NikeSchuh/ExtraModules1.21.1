@@ -5,6 +5,7 @@ import com.brandon3055.draconicevolution.api.modules.Module;
 import com.brandon3055.draconicevolution.api.modules.items.ModuleItem;
 import com.brandon3055.draconicevolution.api.modules.lib.BaseModule;
 import com.brandon3055.draconicevolution.api.modules.lib.ModuleImpl;
+import com.brandon3055.draconicevolution.init.DEContent;
 import com.brandon3055.draconicevolution.init.DEModules;
 import de.nike.extramodules2.ExtraModules2;
 import de.nike.extramodules2.modules.data.*;
@@ -31,6 +32,7 @@ public class EMModules {
     public static DeferredHolder<Module<?>, Module<?>> wyvernOxygenStorage;
     public static DeferredHolder<Module<?>, Module<?>> draconicOxygenStorage;
     public static DeferredHolder<Module<?>, Module<?>> chaoticOxygenStorage;
+    public static DeferredHolder<Module<?>, Module<?>> cosmicOxygenStorage;
 
     public static DeferredHolder<Module<?>, Module<?>> wyvernDefenseBrain;
     public static DeferredHolder<Module<?>, Module<?>> draconicDefenseBrain;
@@ -88,6 +90,7 @@ public class EMModules {
     public static DeferredHolder<Item, ModuleItem<?>> ITEM_WYVERN_OXYGEN_STORAGE;
     public static DeferredHolder<Item, ModuleItem<?>> ITEM_DRACONIC_OXYGEN_STORAGE;
     public static DeferredHolder<Item, ModuleItem<?>> ITEM_CHAOTIC_OXYGEN_STORAGE;
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_COSMIC_OXYGEN_STORAGE;
 
     public static DeferredHolder<Item, ModuleItem<?>> ITEM_WYVERN_DEFENSE_BRAIN;
     public static DeferredHolder<Item, ModuleItem<?>> ITEM_DRACONIC_DEFENSE_BRAIN;
@@ -151,6 +154,12 @@ public class EMModules {
         };
     }
 
+    private static Function<Module<OxygenStorageData>, OxygenStorageData> oxygenStorageData(int oxygenCapacity, int oxygenRefillRate, boolean cosmic) {
+        return e -> {
+            return new OxygenStorageData(oxygenCapacity, oxygenRefillRate, cosmic);
+        };
+    }
+
     private static Function<Module<OxygenStorageData>, OxygenStorageData> oxygenStorageData(int oxygenCapacity, int oxygenRefillRate) {
         return e -> {
             return new OxygenStorageData(oxygenCapacity, oxygenRefillRate);
@@ -198,12 +207,13 @@ public class EMModules {
         wyvernOxygenStorage = MODULES.register("wyvern_oxygen_storage", () -> new ModuleImpl<>(EMModuleTypes.OXYGEN_STORAGE, TechLevel.WYVERN, oxygenStorageData(2500, 20)));
         draconicOxygenStorage = MODULES.register("draconic_oxygen_storage", () -> new ModuleImpl<>(EMModuleTypes.OXYGEN_STORAGE, TechLevel.DRACONIC, oxygenStorageData(10000, 100)));
         chaoticOxygenStorage = MODULES.register("chaotic_oxygen_storage", () -> new ModuleImpl<>(EMModuleTypes.OXYGEN_STORAGE, TechLevel.CHAOTIC, oxygenStorageData(40000, 500)));
+    //    cosmicOxygenStorage = MODULES.register("cosmic_oxygen_storage", () -> new ModuleImpl<>(EMModuleTypes.OXYGEN_STORAGE, TechLevel.CHAOTIC, oxygenStorageData(500000, 1000, true), 3, 3));
 
-        wyvernDefenseBrain = MODULES.register("wyvern_defense_brain", () -> new ModuleImpl<>(EMModuleTypes.DEFENSE_BRAIN, TechLevel.WYVERN, defenseBrainData(200, 10000, 3, 2)));
-        draconicDefenseBrain= MODULES.register("draconic_defense_brain", () -> new ModuleImpl<>(EMModuleTypes.DEFENSE_BRAIN, TechLevel.DRACONIC, defenseBrainData(400, 30000, 6, 4)));
+        wyvernDefenseBrain = MODULES.register("wyvern_defense_brain", () -> new ModuleImpl<>(EMModuleTypes.DEFENSE_BRAIN, TechLevel.WYVERN, defenseBrainData(200, 10000, 4, 3)));
+        draconicDefenseBrain= MODULES.register("draconic_defense_brain", () -> new ModuleImpl<>(EMModuleTypes.DEFENSE_BRAIN, TechLevel.DRACONIC, defenseBrainData(400, 30000, 7, 6)));
         chaoticDefenseBrain= MODULES.register("chaotic_defense_brain", () -> new ModuleImpl<>(EMModuleTypes.DEFENSE_BRAIN, TechLevel.CHAOTIC, defenseBrainData(500, 100000, 9, 16)));
 
-        wyvernDefenseModule = MODULES.register("wyvern_defense_module", () -> new ModuleImpl<>(EMModuleTypes.DEFENSE_MODULE, TechLevel.WYVERN, defenseData(2.0F)));
+        wyvernDefenseModule = MODULES.register("wyvern_defense_module", () -> new ModuleImpl<>(EMModuleTypes.DEFENSE_MODULE, TechLevel.WYVERN, defenseData(4.0F)));
         draconicDefenseModule = MODULES.register("draconic_defense_module", () -> new ModuleImpl<>(EMModuleTypes.DEFENSE_MODULE, TechLevel.DRACONIC, defenseData(8.0F)));
         chaoticDefenseModule = MODULES.register("chaotic_defense_module", () -> new ModuleImpl<>(EMModuleTypes.DEFENSE_MODULE, TechLevel.CHAOTIC, defenseData(32.0F)));
 
@@ -319,6 +329,8 @@ public class EMModules {
         ITEM_WYVERN_OXYGEN_STORAGE = ITEMS.register("item_wyvern_oxygen_storage", () -> new ModuleItem<OxygenStorageData>(wyvernOxygenStorage));
         ITEM_DRACONIC_OXYGEN_STORAGE = ITEMS.register("item_draconic_oxygen_storage", () -> new ModuleItem<>(draconicOxygenStorage));
         ITEM_CHAOTIC_OXYGEN_STORAGE = ITEMS.register("item_chaotic_oxygen_storage", () -> new ModuleItem<>(chaoticOxygenStorage));
+      //  ITEM_CHAOTIC_OXYGEN_STORAGE = ITEMS.register("item_cosmic_oxygen_storage", () -> new ModuleItem<>(cosmicOxygenStorage));
+
 
         ITEM_WYVERN_DEFENSE_BRAIN = ITEMS.register("item_wyvern_defense_brain", () -> new ModuleItem<DefenseBrainData>(wyvernDefenseBrain));
         ITEM_DRACONIC_DEFENSE_BRAIN = ITEMS.register("item_draconic_defense_brain", () -> new ModuleItem<DefenseBrainData>(draconicDefenseBrain));

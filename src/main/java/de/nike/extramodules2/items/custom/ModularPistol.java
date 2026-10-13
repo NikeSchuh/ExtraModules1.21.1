@@ -9,6 +9,7 @@ import com.brandon3055.draconicevolution.api.modules.ModuleCategory;
 import com.brandon3055.draconicevolution.api.modules.ModuleTypes;
 import com.brandon3055.draconicevolution.api.modules.data.ProjectileData;
 import com.brandon3055.draconicevolution.api.modules.data.SpeedData;
+import com.brandon3055.draconicevolution.api.modules.data.UndyingData;
 import com.brandon3055.draconicevolution.api.modules.lib.ModuleHostImpl;
 import com.brandon3055.draconicevolution.init.TechProperties;
 import de.nike.extramodules2.client.sounds.EMSounds;
@@ -110,7 +111,7 @@ public class ModularPistol extends ModularEnergyItem {
 
         float velocity = (float) (((0.5F + (techLevelToBaseVel(getTechLevel()) / 4F))) + (0.5 * projectileData.velocity()));
         float baseDamage = calculateDamage(defaultDamage, pistolData.getExtraBaseDamage(), projectileData.damage(), projectileData.velocity());
-        int opCost = calculateCostPerShot(baseDamage, pistolData.getCriticalChance(), pistolData.getCriticalDamage(), 0.0F, velocity);
+        long opCost = calculateCostPerShot(baseDamage, pistolData.getCriticalChance(), pistolData.getCriticalDamage(), 0.0F, velocity);
 
         if(opStorage.getOPStored() < opCost) return super.use(level, player, usedHand);
 
@@ -154,8 +155,8 @@ public class ModularPistol extends ModularEnergyItem {
         draconicBulletEntity.setCritDamage(2 + pistolData.getCriticalDamage());
         draconicBulletEntity.setPenetration(projectileData.penetration());
         draconicBulletEntity.setTechLevel(getTechLevel());
-
         draconicBulletEntity.setFireTicks(pistolData.getFireTicks());
+
         draconicBulletEntity.setIgnoreImmunityCancellation(ignoreCancellation);
 
         return draconicBulletEntity;
@@ -175,11 +176,11 @@ public class ModularPistol extends ModularEnergyItem {
 
         float velocity = (float) (((0.5F + (techLevelToBaseVel(getTechLevel()) / 4F))) + (0.5 * projectileData.velocity()));
         float baseDamage = calculateDamage(defaultDamage, pistolData.getExtraBaseDamage(), projectileData.damage(), projectileData.velocity());
-        int opCost = calculateCostPerShot(baseDamage, pistolData.getCriticalChance(), pistolData.getCriticalDamage(), 0.0F, velocity);
+        long opCost = calculateCostPerShot(baseDamage, pistolData.getCriticalChance(), pistolData.getCriticalDamage(), 0.0F, velocity);
         float maximumPossible = baseDamage * (2 + pistolData.getCriticalDamage());
 
 
-        tooltip.add(TranslationUtils.string(ChatFormatting.DARK_GREEN +""+ numberFormat.format(baseDamage) + " Damage"));
+        tooltip.add(TranslationUtils.string(ChatFormatting.DARK_GREEN +""+ numberFormat.format(pistolData.getCriticalChance() >= 1.0F ? maximumPossible : baseDamage) + " Damage"));
         tooltip.add(TranslationUtils.string(ChatFormatting.DARK_GREEN +""+ FormatUtils.formatE(opCost) + " OP/shot"));
         if(Screen.hasShiftDown()) {
             tooltip.add(TranslationUtils.string(ChatFormatting.DARK_GREEN +""+ numberFormat.format(maximumPossible) + " Max Damage"));
@@ -204,8 +205,8 @@ public class ModularPistol extends ModularEnergyItem {
     }
 
 
-    public static int calculateCostPerShot(double damage, float criticalChance, float criticalDamage, float lightningChance, float velocity) {
-        return Math.max(10, Math.min(2000000000,(int) (((Math.pow(damage, 1.5f) - Math.pow(damage, 1.6f)) * (1 + ((criticalChance * criticalDamage) / 2))) * (1 + (velocity / 8)) + (Math.pow(damage, 1.9f) * (lightningChance * 20)))));
+    public static long calculateCostPerShot(double damage, float criticalChance, float criticalDamage, float lightningChance, float velocity) {
+        return (int) ((Math.pow((damage + 1) * (velocity +1) * 0.5F, 1.7F)) * (Math.pow((criticalChance + 1F) * 8F, 1.25F)) * (criticalDamage +1) + lightningChance * damage);
     }
 
     public static int techLevelToBaseVel(TechLevel level) {

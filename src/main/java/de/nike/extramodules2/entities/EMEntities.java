@@ -5,6 +5,7 @@ import de.nike.extramodules2.ExtraModules2;
 import de.nike.extramodules2.entities.projectiles.DraconicBulletEntity;
 import de.nike.extramodules2.entities.projectiles.DraconicLightningChain;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.neoforged.bus.api.IEventBus;
@@ -32,6 +33,7 @@ public class EMEntities {
                     .sized(0.5F, 0.5F)
                     .clientTrackingRange(4)
                     .updateInterval(20)
+                    .noSave()
                     .build("draconic_bullet")
             );
 
