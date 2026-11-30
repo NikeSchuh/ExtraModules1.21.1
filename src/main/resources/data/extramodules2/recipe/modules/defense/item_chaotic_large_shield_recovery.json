@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "ABA",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "draconicevolution:item_chaotic_shield_recovery"
+    },
+    "B": {
+      "item": "extramodules2:superior_module_core"
+    },
+    "A": {
+      "item": "draconicevolution:chaotic_core"
+    }
+  },
+  "result": {
+    "id": "extramodules2:item_chaotic_large_shield_recovery",
+    "count": 1
+  }
+}

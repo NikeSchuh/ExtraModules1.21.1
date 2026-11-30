@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#P#",
+    "ABA",
+    "#G#"
+  ],
+  "key": {
+    "#": {
+      "item": "draconicevolution:item_chaotic_undying"
+    },
+    "B": {
+      "item": "extramodules2:superior_module_core"
+    },
+    "A": {
+      "item": "draconicevolution:chaotic_core"
+    },
+    "P": {
+      "item": "draconicevolution:item_chaotic_aoe"
+    },
+    "G": {
+      "item": "draconicevolution:item_chaotic_speed"
+    }
+  },
+  "result": {
+    "id": "extramodules2:item_chaotic_super_undying",
+    "count": 1
+  }
+}

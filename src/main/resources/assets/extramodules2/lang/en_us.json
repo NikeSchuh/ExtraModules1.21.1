@@ -59,6 +59,12 @@
   "item.extramodules2.item_draconic_homing": "Draconic Bullet Homing Module",
   "item.extramodules2.item_chaotic_homing": "Chaotic Bullet Homing Module",
 
+  "item.extramodules2.item_chaotic_super_undying": "Chaotic Super Undying Module",
+  "item.extramodules2.item_chaotic_large_shield_recovery": "Chaotic Large Shield Recovery Module",
+  "item.extramodules2.item_chaotic_huge_shield_recovery": "Chaotic Huge Shield Recovery Module",
+  "item.extramodules2.item_chaotic_huge_shield_capacity": "Chaotic Huge Shield Capacity",
+  "item.extramodules2.item_chaotic_large_energy": "Chaotic Large Energy Module",
+
   "module_type.draconicevolution.oxygen_storage.name": "Oxygen Storage",
   "module_type.draconicevolution.potion_curer.name": "Potion Curer",
   "module_type.draconicevolution.defense_brain.name": "Defense Brain",
@@ -82,7 +88,6 @@
   "module.extramodules2.pistol.critdmg": "Critical Strike Damage",
   "module.extramodules2.pistol.basedmg": "Base Damage",
   "module.extramodules2.pistol.firetime": "Burn Time",
-
 
   "item_prop.draconicevolution.oxygen_mod.consume_oxygen": "Use Oxygen",
   "item_prop.draconicevolution.potion_cure_mod.cure_potions": "Cure Bad Effects",
@@ -127,6 +132,14 @@
   "item.minecraft.tipped_arrow.effect.bad_omen": "Arrow of Bad Omen",
   "item.minecraft.tipped_arrow.effect.haste": "Arrow of Haste",
   "item.minecraft.tipped_arrow.effect.strong_haste": "Arrow of Haste",
+
+  "hud_armor.extramodules2.use_original_shieldbar.false": "Original Shield Bar: False",
+  "hud_armor.extramodules2.use_original_shieldbar.true": "Original Shield Bar: True",
+  "hud_armor.extramodules2.use_original_shieldbar.info": "Whether or not to fill the shield section in the hud with a pretty animation or not",
+
+  "hud_armor.extramodules2.show_defense_brain.false": "Show Defense Brain: False",
+  "hud_armor.extramodules2.show_defense_brain.true": "Show Defense Brain: True",
+  "hud_armor.extramodules2.show_defense_brain.info": "Whether or not the hud should display the defense brains status",
 
   "effect.extramodules2.chaos_poisoning": "Chaos Poisoning",
 

@@ -30,8 +30,8 @@ public class EMItems {
     public static final DeferredItem<Item> ELDER_GUARDIAN_BRAIN = ITEMS.register("elder_guardian_brain", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> ELDER_GUARDIAN_PARTS = ITEMS.register("elder_guardian_parts", () -> new Item(new Item.Properties()));
 
-   // public static final DeferredItem<Item> COSMIC_CORE = ITEMS.register("cosmic_core", () -> new Item(new Item.Properties()
-    //        .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)));
+    public static final DeferredItem<Item> COSMIC_CORE = ITEMS.register("cosmic_core", () -> new Item(new Item.Properties()
+            .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)));
 
     public static final DeferredItem<Item> WYVERN_EFFECT_NECKLACE = ITEMS.register("wyvern_effect_necklace", () -> new EffectNecklace((TechProperties) new TechProperties(TechLevel.WYVERN).stacksTo(1), 3, 3));
     public static final DeferredItem<Item> DRACONIC_EFFECT_NECKLACE = ITEMS.register("draconic_effect_necklace", () -> new EffectNecklace((TechProperties) new TechProperties(TechLevel.DRACONIC).stacksTo(1), 4, 4));

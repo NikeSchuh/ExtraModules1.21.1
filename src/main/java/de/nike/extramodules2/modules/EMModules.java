@@ -2,11 +2,16 @@ package de.nike.extramodules2.modules;
 
 import com.brandon3055.brandonscore.api.TechLevel;
 import com.brandon3055.draconicevolution.api.modules.Module;
+import com.brandon3055.draconicevolution.api.modules.ModuleTypes;
+import com.brandon3055.draconicevolution.api.modules.data.EnergyData;
+import com.brandon3055.draconicevolution.api.modules.data.ShieldData;
+import com.brandon3055.draconicevolution.api.modules.data.UndyingData;
 import com.brandon3055.draconicevolution.api.modules.items.ModuleItem;
 import com.brandon3055.draconicevolution.api.modules.lib.BaseModule;
 import com.brandon3055.draconicevolution.api.modules.lib.ModuleImpl;
 import com.brandon3055.draconicevolution.init.DEContent;
 import com.brandon3055.draconicevolution.init.DEModules;
+import com.brandon3055.draconicevolution.init.ModuleCfg;
 import de.nike.extramodules2.ExtraModules2;
 import de.nike.extramodules2.modules.data.*;
 import net.minecraft.core.Holder;
@@ -83,6 +88,15 @@ public class EMModules {
     public static DeferredHolder<Module<?>, Module<?>> draconicHoming;
     public static DeferredHolder<Module<?>, Module<?>> chaoticHoming;
 
+    public static DeferredHolder<Module<?>, Module<?>> chaoticSuperUndying;
+
+    public static DeferredHolder<Module<?>, Module<?>> chaoticLargeShieldRecovery;
+    public static DeferredHolder<Module<?>, Module<?>> chaoticHugeShieldRecovery;
+
+    public static DeferredHolder<Module<?>, Module<?>> chaoticHugeShieldCapacity;
+
+    public static DeferredHolder<Module<?>, Module<?>> chaoticLargeEnergy;
+
     // ITEMS
 
     public static DeferredHolder<Item, ModuleItem<?>> ITEM_DRACONIC_POTION_CURER;
@@ -137,6 +151,15 @@ public class EMModules {
     public static DeferredHolder<Item, ModuleItem<?>> ITEM_DRACONIC_HOMING;
     public static DeferredHolder<Item, ModuleItem<?>> ITEM_CHAOTIC_HOMING;
 
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_CHAOTIC_SUPER_UNDYING;
+
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_CHAOTIC_LARGE_SHIELD_RECOVERY;
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_CHAOTIC_HUGE_SHIELD_RECOVERY;
+
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_CHAOTIC_HUGE_SHIELD_CAPACITY;
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_CHAOTIC_LARGE_ENERGY;
+
+
 
 
     private static Function<Module<PistolData>, PistolData> pistolData(float critChance, float criticalDamage, float extraBaseDamage, int fireTicks)
@@ -189,6 +212,35 @@ public class EMModules {
           return new EffectData(effectHolder, amp, tickCost);
         };
     }
+
+    private static Function<Module<ShieldData>, ShieldData> shieldData(int defCapacity, double defRechargePerSecond) {
+        return (e) -> {
+            int capacity = ModuleCfg.getModuleInt(e, "capacity", defCapacity);
+            double recharge = ModuleCfg.getModuleDouble(e, "recharge", defRechargePerSecond / (double)20.0F);
+            return new ShieldData(capacity, recharge);
+        };
+    }
+
+    private static Function<Module<UndyingData>, UndyingData> undyingData(float defHealthBoost, float defShieldBoost, int shieldBoostTime, int defChargeTime, long defChargeEnergy, double defInvulnSeconds) {
+        return (e) -> {
+            float health = (float) ModuleCfg.getModuleDouble(e, "health_boost", (double)defHealthBoost);
+            float shield = (float)ModuleCfg.getModuleDouble(e, "shield_boost", (double)defShieldBoost);
+            int shieldTime = ModuleCfg.getModuleInt(e, "shield_boost_time", shieldBoostTime);
+            int charge = ModuleCfg.getModuleInt(e, "charge_ticks", defChargeTime);
+            long energy = ModuleCfg.getModuleLong(e, "charge_energy", defChargeEnergy);
+            double invuln = ModuleCfg.getModuleDouble(e, "invulnerable_time", defInvulnSeconds);
+            return new UndyingData(health, shield, shieldTime, charge, energy, (int)(invuln * (double)20.0F));
+        };
+    }
+
+    private static Function<Module<EnergyData>, EnergyData> energyData(long defCapacity, long defTransfer) {
+        return (e) -> {
+            long capacity = ModuleCfg.getModuleLong(e, "capacity", defCapacity);
+            long transfer = ModuleCfg.getModuleLong(e, "transfer", defTransfer);
+            return new EnergyData(capacity, transfer);
+        };
+    }
+
 
     public static Map<BaseModule<?>, Item> moduleItemMap = new LinkedHashMap<>();
 
@@ -324,6 +376,17 @@ public class EMModules {
                 () -> new ModuleImpl<>(EMModuleTypes.PISTOL_HOMING, TechLevel.CHAOTIC,
                         pistolHomingData(), 2, 2));
 
+        chaoticSuperUndying = MODULES.register("chaotic_super_undying",  () -> new ModuleImpl<>(ModuleTypes.UNDYING, TechLevel.CHAOTIC,
+                undyingData(20.0F, 200.0F, 2400, 600, 50000000L, 3.0F), 1, 2).setMaxInstall(5));
+
+        chaoticLargeShieldRecovery = MODULES.register("chaotic_large_shield_recovery", () -> new ModuleImpl<>(ModuleTypes.SHIELD_BOOST, TechLevel.CHAOTIC, shieldData(150, (double)40.0F), 2, 2));
+        chaoticHugeShieldRecovery = MODULES.register("chaotic_huge_shield_recovery", () -> new ModuleImpl<>(ModuleTypes.SHIELD_BOOST, TechLevel.CHAOTIC, shieldData(750, (double)300.0F), 3, 3));
+
+        chaoticLargeEnergy = MODULES.register("chaotic_large_energy", () -> new ModuleImpl<>(ModuleTypes.ENERGY_STORAGE, TechLevel.CHAOTIC, energyData(64000000L * 16, 1024000L * 16), 2, 2));
+
+
+        chaoticHugeShieldCapacity =  MODULES.register("chaotic_huge_shield_capacity", () -> new ModuleImpl<>(ModuleTypes.SHIELD_BOOST, TechLevel.CHAOTIC, shieldData(3000, 15), 3, 3));
+
         ITEM_DRACONIC_POTION_CURER = ITEMS.register("item_draconic_potion_curer", () -> new ModuleItem<PotionCurerData>(draconicPotionCurer));
 
         ITEM_WYVERN_OXYGEN_STORAGE = ITEMS.register("item_wyvern_oxygen_storage", () -> new ModuleItem<OxygenStorageData>(wyvernOxygenStorage));
@@ -420,6 +483,22 @@ public class EMModules {
 
         ITEM_CHAOTIC_HOMING = ITEMS.register("item_chaotic_homing",
                 () -> new ModuleItem<>(chaoticHoming));
+
+        ITEM_CHAOTIC_SUPER_UNDYING = ITEMS.register("item_chaotic_super_undying",
+                () -> new ModuleItem<>(chaoticSuperUndying));
+
+        ITEM_CHAOTIC_LARGE_SHIELD_RECOVERY = ITEMS.register("item_chaotic_large_shield_recovery",
+                () -> new ModuleItem<>(chaoticLargeShieldRecovery));
+        ITEM_CHAOTIC_HUGE_SHIELD_RECOVERY = ITEMS.register("item_chaotic_huge_shield_recovery",
+                () -> new ModuleItem<>(chaoticHugeShieldRecovery));
+
+        ITEM_CHAOTIC_HUGE_SHIELD_CAPACITY = ITEMS.register("item_chaotic_huge_shield_capacity",
+                () -> new ModuleItem<>(chaoticHugeShieldCapacity));
+
+        ITEM_CHAOTIC_LARGE_ENERGY = ITEMS.register("item_chaotic_large_energy",
+                () -> new ModuleItem<>(chaoticLargeEnergy));
+
+
 
 
 
