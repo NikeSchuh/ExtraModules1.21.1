@@ -41,4 +41,35 @@ public class EMRenderTypes {
                     )
                     .createCompositeState(false)
     );
+
+    public static final RenderType ASTRAL_GLINT = RenderType.create(
+            "extramodules2_astral_glint",
+            DefaultVertexFormat.POSITION_TEX,
+            VertexFormat.Mode.QUADS,
+            256,
+            false,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(
+                            new RenderStateShard.ShaderStateShard(
+                                    () -> EMShaders.astralShader
+                            )
+                    )
+                    .setTransparencyState(
+                            RenderStateShard.TRANSLUCENT_TRANSPARENCY
+                    )
+                    .setTextureState(
+                            RenderStateShard.NO_TEXTURE
+                    )
+                    .setDepthTestState(
+                            RenderStateShard.NO_DEPTH_TEST
+                    )
+                    .setCullState(
+                            RenderStateShard.NO_CULL
+                    )
+                    .setWriteMaskState(
+                            RenderStateShard.COLOR_WRITE
+                    )
+                    .createCompositeState(false)
+    );
 }

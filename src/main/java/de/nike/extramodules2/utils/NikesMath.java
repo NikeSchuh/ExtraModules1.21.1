@@ -1,8 +1,10 @@
 package de.nike.extramodules2.utils;
 
+import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
 
 import java.awt.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class NikesMath {
 
@@ -12,6 +14,23 @@ public class NikesMath {
     public static double lerp(double start, double end, double smoothSpeed) {
         return (end - start) * smoothSpeed + start;
     }
+
+    public static float randomFloat(float min, float max) {
+        return min + ThreadLocalRandom.current().nextFloat() * (max - min);
+    }
+
+    public static Vec3 randomVec3(float min, float max) {
+        return new Vec3(randomFloat(min, max),randomFloat(min, max),randomFloat(min, max));
+    }
+
+    public static int randomInt(int min, int max) {
+        return ThreadLocalRandom.current().nextInt((max - min) + 1) + min;
+    }
+
+    public static long randomLong(long min, long max) {
+        return ThreadLocalRandom.current().nextLong((max - min) + 1) + min;
+    }
+
 
     public static int hsvToRgb(float p_181758_0_, float p_181758_1_, float p_181758_2_) {
         int i = (int)(p_181758_0_ * 6.0F) % 6;

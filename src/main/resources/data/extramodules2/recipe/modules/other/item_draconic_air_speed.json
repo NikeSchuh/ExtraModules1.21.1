@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "WCW",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "draconicevolution:awakened_draconium_ingot"
+    },
+    "W": {
+      "item": "extramodules2:item_wyvern_air_speed"
+    },
+    "C": {
+      "item": "draconicevolution:awakened_core"
+    }
+  },
+  "result": {
+    "id": "extramodules2:item_draconic_air_speed",
+    "count": 1
+  }
+}

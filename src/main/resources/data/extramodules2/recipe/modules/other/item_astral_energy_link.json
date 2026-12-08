@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "N#N",
+    "ABA",
+    "NFN"
+  ],
+  "key": {
+    "#": {
+      "item": "draconicevolution:large_chaos_frag"
+    },
+    "B": {
+      "item": "draconicevolution:item_chaotic_energy_link"
+    },
+    "A": {
+      "item": "draconicevolution:energy_pylon"
+    },
+    "N": {
+      "item": "minecraft:netherite_block"
+    },
+    "F": {
+      "item": "extramodules2:cosmic_core"
+    }
+  },
+  "result": {
+    "id": "extramodules2:item_astral_energy_link",
+    "count": 1
+  }
+}

@@ -5,11 +5,15 @@
   "target": "@env(DEFAULT)",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-
+    "ChaosGuardianMixin",
+    "GroundEffectPhaseMixin",
+    "PhaseAccessor",
+    "PlayerAirSpeedFix",
+    "StartPhaseMixin"
   ],
   "client": [
+    "client.ModuleEntityMixin",
     "client.ShieldHudAccessor",
-    "client.ShieldHudElementMixin",
-    "client.ModuleEntityMixin"
+    "client.ShieldHudElementMixin"
   ]
 }

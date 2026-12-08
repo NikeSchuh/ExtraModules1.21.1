@@ -18,6 +18,7 @@ public class EMShaders {
 
     public static ShaderInstance galaxyShader;
     public static ShaderInstance shieldShader;
+    public static ShaderInstance astralShader;
 
     public static void loadShaders(RegisterShadersEvent event) {
         ResourceProvider provider = event.getResourceProvider();
@@ -43,7 +44,17 @@ public class EMShaders {
                     ),
                     shader -> {
                         shieldShader = shader;
-                        LOGGER.info("Successfully loaded Shield Plasma shader");
+                    }
+            );
+
+            event.registerShader(
+                    new ShaderInstance(
+                            provider,
+                            ResourceLocation.fromNamespaceAndPath("minecraft", "astral_glint"),
+                            DefaultVertexFormat.POSITION_TEX
+                    ),
+                    shader -> {
+                       astralShader = shader;
                     }
             );
         } catch (IOException e) {

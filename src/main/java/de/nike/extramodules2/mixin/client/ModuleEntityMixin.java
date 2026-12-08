@@ -2,20 +2,15 @@ package de.nike.extramodules2.mixin.client;
 
 import codechicken.lib.gui.modular.elements.GuiElement;
 import codechicken.lib.gui.modular.lib.GuiRender;
-import codechicken.lib.render.buffer.TransformingVertexConsumer;
-import com.brandon3055.brandonscore.client.render.RenderUtils;
-import com.brandon3055.draconicevolution.api.modules.data.UndyingData;
 import com.brandon3055.draconicevolution.api.modules.entities.UndyingEntity;
 import com.brandon3055.draconicevolution.api.modules.lib.ModuleEntity;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import de.nike.extramodules2.client.render.EMModuleRenderer;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -43,4 +38,13 @@ public abstract class ModuleEntityMixin {
                 ModuleEntity.drawBackgroundString(render, text, x, y, colour, background, padding, shadow, centered);
             }
         }
+
+    @Inject(method = "renderModule", at = @At("HEAD"), cancellable = true)
+    private void extramodules2$customRender(GuiElement<?> parent, GuiRender render, int x, int y, int width, int height, double mouseX, double mouseY, boolean stackRender, float partialTicks, CallbackInfo ci) {
+        ModuleEntity<?> entity = (ModuleEntity<?>) (Object) this;
+
+        if (EMModuleRenderer.render(entity, render, x, y, width, height, mouseX, mouseY, stackRender, partialTicks)) {
+            ci.cancel();
+        }
+    }
     }

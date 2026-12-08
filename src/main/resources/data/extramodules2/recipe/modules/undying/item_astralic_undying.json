@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#P#",
+    "ABA",
+    "#G#"
+  ],
+  "key": {
+    "#": {
+      "item": "extramodules2:cosmic_core"
+    },
+    "B": {
+      "item": "minecraft:dragon_egg"
+    },
+    "A": {
+      "item": "extramodules2:item_chaotic_super_undying"
+    },
+    "P": {
+      "item": "draconicevolution:large_chaos_frag"
+    },
+    "G": {
+      "item": "extramodules2:item_chaotic_huge_shield_capacity"
+    }
+  },
+  "result": {
+    "id": "extramodules2:item_astral_undying",
+    "count": 1
+  }
+}

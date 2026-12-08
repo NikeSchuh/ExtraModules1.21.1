@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DDD",
+    "WCW",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "draconicevolution:draconium_ingot"
+    },
+    "W": {
+      "item": "draconicevolution:item_wyvern_speed"
+    },
+    "C": {
+      "item": "draconicevolution:wyvern_core"
+    }
+  },
+  "result": {
+    "id": "extramodules2:item_wyvern_air_speed",
+    "count": 1
+  }
+}

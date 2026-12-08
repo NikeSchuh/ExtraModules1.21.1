@@ -13,6 +13,7 @@ import com.brandon3055.draconicevolution.items.equipment.IModularItem;
 import de.nike.extramodules2.blocks.EMBlocks;
 import de.nike.extramodules2.entities.EMEntities;
 import de.nike.extramodules2.entities.EMLootModifierCodecs;
+import de.nike.extramodules2.entities.astralguardian.AstralGuardianEntity;
 import de.nike.extramodules2.items.EMItemData;
 import de.nike.extramodules2.items.EMItems;
 import de.nike.extramodules2.items.custom.effectnecklace.NecklaceEffectRules;
@@ -25,6 +26,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.*;
 import org.slf4j.Logger;
 
@@ -108,6 +110,7 @@ public class ExtraModules2 {
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(this::registerCaps);
+        modEventBus.addListener(this::registerAttributes);
         NeoForge.EVENT_BUS.addListener(EMPotions::registerBrewingRecipes);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
@@ -191,6 +194,12 @@ public class ExtraModules2 {
 
     }
 
+    public void registerAttributes(EntityAttributeCreationEvent event) {
+        event.put(
+                EMEntities.ASTRAL_GUARDIAN.get(),
+                AstralGuardianEntity.createAttributes().build()
+        );
+    }
     public void test() {
 
     }

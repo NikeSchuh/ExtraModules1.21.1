@@ -1,26 +1,16 @@
-package de.nike.extramodules2.client.entities;
+package de.nike.extramodules2.client.entities.render;
 
 import codechicken.lib.vec.Vector3;
 import com.brandon3055.brandonscore.api.TimeKeeper;
 import com.brandon3055.draconicevolution.client.render.EffectLib;
-import com.brandon3055.draconicevolution.client.render.tile.RenderTileChaosCrystal;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import de.nike.extramodules2.ExtraModules2;
-import de.nike.extramodules2.client.entities.model.DraconicBulletModel;
 import de.nike.extramodules2.entities.projectiles.DraconicBulletEntity;
 import de.nike.extramodules2.utils.NikesMath;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import org.joml.Vector3f;
-
-import java.awt.*;
 
 public class DraconicBulletRenderer extends EntityRenderer<DraconicBulletEntity> {
 

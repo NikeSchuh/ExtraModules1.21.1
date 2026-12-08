@@ -7,19 +7,19 @@
   ],
   "key": {
     "#": {
-      "item": "draconicevolution:item_chaotic_undying"
+      "item": "draconicevolution:chaotic_core"
     },
     "B": {
       "item": "extramodules2:superior_module_core"
     },
     "A": {
-      "item": "draconicevolution:chaotic_core"
+      "item": "draconicevolution:item_chaotic_undying"
     },
     "P": {
-      "item": "draconicevolution:item_chaotic_aoe"
+      "item": "extramodules2:wyvern_apple"
     },
     "G": {
-      "item": "draconicevolution:item_chaotic_speed"
+      "item": "draconicevolution:item_chaotic_large_shield_capacity"
     }
   },
   "result": {

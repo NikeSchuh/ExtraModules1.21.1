@@ -3,12 +3,12 @@ package de.nike.extramodules2.modules;
 import com.brandon3055.brandonscore.api.TechLevel;
 import com.brandon3055.draconicevolution.api.modules.Module;
 import com.brandon3055.draconicevolution.api.modules.ModuleTypes;
-import com.brandon3055.draconicevolution.api.modules.data.EnergyData;
-import com.brandon3055.draconicevolution.api.modules.data.ShieldData;
-import com.brandon3055.draconicevolution.api.modules.data.UndyingData;
+import com.brandon3055.draconicevolution.api.modules.data.*;
+import com.brandon3055.draconicevolution.api.modules.items.EnergyLinkModuleItem;
 import com.brandon3055.draconicevolution.api.modules.items.ModuleItem;
 import com.brandon3055.draconicevolution.api.modules.lib.BaseModule;
 import com.brandon3055.draconicevolution.api.modules.lib.ModuleImpl;
+import com.brandon3055.draconicevolution.entity.guardian.GuardianFightManager;
 import com.brandon3055.draconicevolution.init.DEContent;
 import com.brandon3055.draconicevolution.init.DEModules;
 import com.brandon3055.draconicevolution.init.ModuleCfg;
@@ -89,15 +89,28 @@ public class EMModules {
     public static DeferredHolder<Module<?>, Module<?>> chaoticHoming;
 
     public static DeferredHolder<Module<?>, Module<?>> chaoticSuperUndying;
+    public static DeferredHolder<Module<?>, Module<?>> astralUndying;
 
     public static DeferredHolder<Module<?>, Module<?>> chaoticLargeShieldRecovery;
     public static DeferredHolder<Module<?>, Module<?>> chaoticHugeShieldRecovery;
-
     public static DeferredHolder<Module<?>, Module<?>> chaoticHugeShieldCapacity;
 
-    public static DeferredHolder<Module<?>, Module<?>> chaoticLargeEnergy;
+    public static DeferredHolder<Module<?>, Module<?>> astralShieldCapacity;
+    public static DeferredHolder<Module<?>, Module<?>> astralLargeShieldCapacity;
+    public static DeferredHolder<Module<?>, Module<?>> astralHugeShieldCapacity;
+
+    public static DeferredHolder<Module<?>, Module<?>> astralEnergy;
+    public static DeferredHolder<Module<?>, Module<?>> astralEnergyLink;
+
+    public static DeferredHolder<Module<?>, Module<?>> astralSpeed;
+    public static DeferredHolder<Module<?>, Module<?>> astralAoe;
+
+
+    public static DeferredHolder<Module<?>, Module<?>> wyvernAirSpeed;
+    public static DeferredHolder<Module<?>, Module<?>> draconicAirSpeed;
 
     // ITEMS
+
 
     public static DeferredHolder<Item, ModuleItem<?>> ITEM_DRACONIC_POTION_CURER;
 
@@ -152,15 +165,24 @@ public class EMModules {
     public static DeferredHolder<Item, ModuleItem<?>> ITEM_CHAOTIC_HOMING;
 
     public static DeferredHolder<Item, ModuleItem<?>> ITEM_CHAOTIC_SUPER_UNDYING;
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_ASTRAL_UNDYING;
 
     public static DeferredHolder<Item, ModuleItem<?>> ITEM_CHAOTIC_LARGE_SHIELD_RECOVERY;
     public static DeferredHolder<Item, ModuleItem<?>> ITEM_CHAOTIC_HUGE_SHIELD_RECOVERY;
 
     public static DeferredHolder<Item, ModuleItem<?>> ITEM_CHAOTIC_HUGE_SHIELD_CAPACITY;
-    public static DeferredHolder<Item, ModuleItem<?>> ITEM_CHAOTIC_LARGE_ENERGY;
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_ASTRAL_LARGE_SHIELD_CAPACITY;
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_ASTRAL_HUGE_SHIELD_CAPACITY;
 
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_ASTRAL_ENERGY;
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_ASTRAL_ENERGY_LINK;
 
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_ASTRAL_SPEED;
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_ASTRAL_AOE;
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_ASTRAL_SHIELD_CAPACITY;
 
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_WYVERN_AIR_SPEED;
+    public static DeferredHolder<Item, ModuleItem<?>> ITEM_DRACONIC_AIR_SPEED;
 
     private static Function<Module<PistolData>, PistolData> pistolData(float critChance, float criticalDamage, float extraBaseDamage, int fireTicks)
     {
@@ -239,6 +261,32 @@ public class EMModules {
             long transfer = ModuleCfg.getModuleLong(e, "transfer", defTransfer);
             return new EnergyData(capacity, transfer);
         };
+    }
+
+    private static Function<Module<EnergyLinkData>, EnergyLinkData> energyLinkData(long defActivation, long defOperation, long defTransfer, boolean defDimensional) {
+        return (e) -> {
+            long activation = ModuleCfg.getModuleLong(e, "activation", defActivation);
+            long operation = ModuleCfg.getModuleLong(e, "operation", defOperation);
+            long transfer = ModuleCfg.getModuleLong(e, "transfer", defTransfer);
+            boolean dimensional = ModuleCfg.getModuleBoolean(e, "dimensional", defDimensional);
+            return new EnergyLinkData(activation, operation, transfer, dimensional);
+        };
+    }
+
+    private static Function<Module<SpeedData>, SpeedData> speedData(double defMultiplier) {
+        return (e) -> new SpeedData(ModuleCfg.getModuleDouble(e, "speed_boost", defMultiplier));
+    }
+
+    private static Function<Module<DamageData>, DamageData> damageData(double defDamage) {
+        return (e) -> new DamageData(ModuleCfg.getModuleDouble(e, "damage_boost", defDamage));
+    }
+
+    private static Function<Module<AOEData>, AOEData> aoeData(int defAOE) {
+        return (e) -> new AOEData(ModuleCfg.getModuleInt(e, "aoe", defAOE));
+    }
+
+    private static Function<Module<NoData>, NoData> noData() {
+        return (e) -> new NoData();
     }
 
 
@@ -379,13 +427,29 @@ public class EMModules {
         chaoticSuperUndying = MODULES.register("chaotic_super_undying",  () -> new ModuleImpl<>(ModuleTypes.UNDYING, TechLevel.CHAOTIC,
                 undyingData(20.0F, 200.0F, 2400, 600, 50000000L, 3.0F), 1, 2).setMaxInstall(5));
 
+        astralUndying = MODULES.register("astral_undying",  () -> new ModuleImpl<>(ModuleTypes.UNDYING, TechLevel.CHAOTIC,
+                undyingData(20.0F, 400.0F, 2400, 600, 100000000L, 3.0F), 1, 2).setMaxInstall(8));
+
+
         chaoticLargeShieldRecovery = MODULES.register("chaotic_large_shield_recovery", () -> new ModuleImpl<>(ModuleTypes.SHIELD_BOOST, TechLevel.CHAOTIC, shieldData(150, (double)40.0F), 2, 2));
         chaoticHugeShieldRecovery = MODULES.register("chaotic_huge_shield_recovery", () -> new ModuleImpl<>(ModuleTypes.SHIELD_BOOST, TechLevel.CHAOTIC, shieldData(750, (double)300.0F), 3, 3));
-
-        chaoticLargeEnergy = MODULES.register("chaotic_large_energy", () -> new ModuleImpl<>(ModuleTypes.ENERGY_STORAGE, TechLevel.CHAOTIC, energyData(64000000L * 16, 1024000L * 16), 2, 2));
-
-
         chaoticHugeShieldCapacity =  MODULES.register("chaotic_huge_shield_capacity", () -> new ModuleImpl<>(ModuleTypes.SHIELD_BOOST, TechLevel.CHAOTIC, shieldData(3000, 15), 3, 3));
+
+        astralShieldCapacity = MODULES.register("astral_shield_capacity", () -> new ModuleImpl<>(ModuleTypes.SHIELD_BOOST, TechLevel.CHAOTIC, shieldData(200, 1)));
+        astralLargeShieldCapacity = MODULES.register("astral_large_shield_capacity", () -> new ModuleImpl<>(ModuleTypes.SHIELD_BOOST, TechLevel.CHAOTIC, shieldData(1000, 5), 2, 2));
+        astralHugeShieldCapacity = MODULES.register("astral_huge_shield_capacity", () -> new ModuleImpl<>(ModuleTypes.SHIELD_BOOST, TechLevel.CHAOTIC, shieldData(6000, 30), 3, 3));
+
+
+        astralEnergy = MODULES.register("astral_energy", () -> new ModuleImpl<>(ModuleTypes.ENERGY_STORAGE, TechLevel.CHAOTIC, energyData(64000000L * 8, 1024000L * 8)));
+        astralEnergyLink = MODULES.register("astral_energy_link", () -> new ModuleImpl<>(ModuleTypes.ENERGY_LINK, TechLevel.CHAOTIC, energyLinkData(64000000L*4, 8192L*4, 128000L*4, true), 3, 3));
+
+        astralSpeed = MODULES.register("astral_speed", () -> new ModuleImpl<>(ModuleTypes.SPEED, TechLevel.CHAOTIC, speedData(3.0F)));
+        astralAoe = MODULES.register("astral_aoe", () -> new ModuleImpl<>(ModuleTypes.AOE, TechLevel.CHAOTIC, aoeData(8), 3 ,3));
+
+
+        wyvernAirSpeed = MODULES.register("wyvern_air_speed", () -> new ModuleImpl<>(EMModuleTypes.AIR_SPEED, TechLevel.WYVERN, noData(), 2, 1).setMaxInstall(1));
+        draconicAirSpeed = MODULES.register("draconic_air_speed", () -> new ModuleImpl<>(EMModuleTypes.AIR_SPEED, TechLevel.DRACONIC, noData(), 1, 1).setMaxInstall(1));
+
 
         ITEM_DRACONIC_POTION_CURER = ITEMS.register("item_draconic_potion_curer", () -> new ModuleItem<PotionCurerData>(draconicPotionCurer));
 
@@ -487,6 +551,9 @@ public class EMModules {
         ITEM_CHAOTIC_SUPER_UNDYING = ITEMS.register("item_chaotic_super_undying",
                 () -> new ModuleItem<>(chaoticSuperUndying));
 
+        ITEM_ASTRAL_UNDYING = ITEMS.register("item_astral_undying",
+                () -> new ModuleItem<>(astralUndying));
+
         ITEM_CHAOTIC_LARGE_SHIELD_RECOVERY = ITEMS.register("item_chaotic_large_shield_recovery",
                 () -> new ModuleItem<>(chaoticLargeShieldRecovery));
         ITEM_CHAOTIC_HUGE_SHIELD_RECOVERY = ITEMS.register("item_chaotic_huge_shield_recovery",
@@ -495,11 +562,32 @@ public class EMModules {
         ITEM_CHAOTIC_HUGE_SHIELD_CAPACITY = ITEMS.register("item_chaotic_huge_shield_capacity",
                 () -> new ModuleItem<>(chaoticHugeShieldCapacity));
 
-        ITEM_CHAOTIC_LARGE_ENERGY = ITEMS.register("item_chaotic_large_energy",
-                () -> new ModuleItem<>(chaoticLargeEnergy));
+        ITEM_ASTRAL_ENERGY = ITEMS.register("item_astral_energy",
+                () -> new ModuleItem<>(astralEnergy));
 
+        ITEM_ASTRAL_ENERGY_LINK = ITEMS.register("item_astral_energy_link",
+                () -> new EnergyLinkModuleItem(astralEnergyLink));
 
+        ITEM_ASTRAL_SPEED = ITEMS.register("item_astral_speed",
+                () -> new ModuleItem<>(astralSpeed));
 
+        ITEM_ASTRAL_AOE = ITEMS.register("item_astral_aoe",
+                () -> new ModuleItem<>(astralAoe));
+
+        ITEM_ASTRAL_SHIELD_CAPACITY = ITEMS.register("item_astral_shield_capacity",
+                () -> new ModuleItem<>(astralShieldCapacity));
+
+        ITEM_ASTRAL_LARGE_SHIELD_CAPACITY = ITEMS.register("item_astral_large_shield_capacity",
+                () -> new ModuleItem<>(astralLargeShieldCapacity));
+
+        ITEM_ASTRAL_HUGE_SHIELD_CAPACITY = ITEMS.register("item_astral_huge_shield_capacity",
+                () -> new ModuleItem<>(astralHugeShieldCapacity));
+
+        ITEM_WYVERN_AIR_SPEED = ITEMS.register("item_wyvern_air_speed",
+                () -> new ModuleItem<>(wyvernAirSpeed));
+
+        ITEM_DRACONIC_AIR_SPEED = ITEMS.register("item_draconic_air_speed",
+                () -> new ModuleItem<>(draconicAirSpeed));
 
 
         MODULES.register(modEventBus);

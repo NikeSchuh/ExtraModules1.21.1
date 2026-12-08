@@ -20,6 +20,7 @@ import de.nike.extramodules2.client.shaders.EMShaders;
 import de.nike.extramodules2.mixin.client.ShieldHudAccessor;
 import de.nike.extramodules2.modules.EMModuleTypes;
 import de.nike.extramodules2.modules.entities.defensebrain.DefenseBrainEntity;
+import de.nike.extramodules2.utils.FormatUtils;
 import de.nike.extramodules2.utils.NikesMath;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -27,6 +28,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import org.apache.http.util.TextUtils;
 import org.joml.Matrix4f;
 
 import java.awt.*;
@@ -61,15 +63,18 @@ public class BetterShieldHud {
     private float previousDisplayedCooldown;
     private float previousDisplayedEnergy;
 
+    private String roundedShieldText = "NULL";
+
     // Defense Brain Hud
     private DefenseBrainEntity brainEntity;
-
 
     // SETTINGS
     public boolean useOriginalShieldBar = false;
     public boolean showDefenseBrain = true;
+    public boolean roundShieldNumbers = true;
 
-    private TechLevel techLevel;
+
+    private TechLevel techLevel = TechLevel.WYVERN;
 
     private boolean initialized = false;
 
@@ -90,6 +95,14 @@ public class BetterShieldHud {
 
                     if (shieldControl != null) {
                         techLevel = shieldControl.getModule().getModuleTechLevel();
+
+                        boolean round = shieldControl.getShieldPoints() > 10000 || shieldControl.getShieldCapacity() > 10000;
+
+                        String leftSide = round ? FormatUtils.formatE(shieldControl.getShieldPoints()) : "" + (int) shieldControl.getShieldPoints();
+                        String rightSide = round ? FormatUtils.formatE(shieldControl.getShieldCapacity()) : "" +(int) shieldControl.getShieldCapacity();
+
+                        roundedShieldText = leftSide + "/" + rightSide;
+
                     }
 
                     DefenseBrainEntity defenseBrain = host.getEntitiesByType(EMModuleTypes.DEFENSE_BRAIN).map((e) -> (DefenseBrainEntity) e).findAny().orElse(null);
@@ -231,16 +244,13 @@ public class BetterShieldHud {
         renderer.rect(2 + barWidth * charge, 2, barWidth * (1.0F - charge), barHeight, 0xFF00001B);
         renderer.rect(2 + barWidth * charge, 2, barWidth * fadeCharge - (barWidth * charge), barHeight, SHIELD_BAR_INTERPOLATION_COLOR);
 
+
         switch (techLevel) {
             case WYVERN -> renderer.rect(2, 2, barWidth * charge, barHeight, SHIELD_BG_COLOR_WYVERN);
             case DRACONIC -> renderer.rect(2, 2, barWidth * charge, barHeight, SHIELD_BG_COLOR_DRACONIC);
             case CHAOTIC -> renderer.rect(2, 2, barWidth * charge, barHeight, SHIELD_BG_COLOR_CHAOTIC);
         }
 
-
-        if(EMShaders.shieldShader == null) {
-            System.out.println("SHIELD SHADER NULL???");
-        }
         if (charge <= 0.0F || EMShaders.shieldShader == null) {
             return;
         }
@@ -331,7 +341,9 @@ public class BetterShieldHud {
     }
 
     private void renderShieldText(GuiRender renderer, ShieldHudAccessor accessor, double width) {
-        Component text = accessor.getShieldText();
+
+
+        Component text = (roundShieldNumbers && currentShield > 0F) ? Component.literal(roundedShieldText) : accessor.getShieldText();
 
         float textScale = 1F;
         double barHeight = 7.0;
@@ -539,27 +551,16 @@ public class BetterShieldHud {
         });
     }
 
-    // --------------------------------------------------
-    // Particle Cache Reset
-    // --------------------------------------------------
-
     private void resetExplosion() {
         explosionParticles = null;
         cachedEffectTextures = null;
         cachedExplosionSeed = Long.MIN_VALUE;
     }
 
-    // --------------------------------------------------
-    // Particle Data
-    // --------------------------------------------------
 
     private boolean hasExtendedHud(ShieldHudAccessor accessor) {
         return accessor.isNumericEnergy() || accessor.getTotemStatus().length > 0;
     }
-
-    // --------------------------------------------------
-    // Helpers
-    // --------------------------------------------------
 
     private float interpolate(float previous, float current, float partialTicks) {
         return previous + (current - previous) * partialTicks;

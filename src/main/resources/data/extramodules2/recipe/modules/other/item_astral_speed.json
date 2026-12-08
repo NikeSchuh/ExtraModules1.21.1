@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "AFA",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "draconicevolution:large_chaos_frag"
+    },
+    "A": {
+      "item": "draconicevolution:item_chaotic_speed"
+    },
+    "F": {
+      "item": "draconicevolution:chaotic_core"
+    }
+  },
+  "result": {
+    "id": "extramodules2:item_astral_speed",
+    "count": 1
+  }
+}

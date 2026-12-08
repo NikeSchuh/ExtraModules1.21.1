@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "N#N",
+    "ACA",
+    "N#N"
+  ],
+  "key": {
+    "#": {
+      "item": "draconicevolution:large_chaos_frag"
+    },
+    "A": {
+      "item": "draconicevolution:item_chaotic_aoe"
+    },
+    "C": {
+      "item": "extramodules2:cosmic_core"
+    },
+    "N": {
+      "item": "minecraft:netherite_block"
+    }
+  },
+  "result": {
+    "id": "extramodules2:item_astral_aoe",
+    "count": 1
+  }
+}

@@ -23,6 +23,16 @@ public class ModuleHostFinder {
         return Optional.ofNullable(brainEntity);
     }
 
+
+
+    public static boolean hasAirSpeedInstalled(Player player) {
+        ItemStack stack = IModularArmor.getArmor(player);
+        if(stack == null) return false;
+        ModuleHost host = DECapabilities.getHost(stack);
+        if(host == null) return false;
+        return host.getInstalledTypes().anyMatch((type) -> type == EMModuleTypes.AIR_SPEED);
+    }
+
     public static ModuleHost unsafeGet(ItemStack stack) {
         return DECapabilities.getHost(stack);
     }

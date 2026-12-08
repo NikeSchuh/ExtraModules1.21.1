@@ -2,13 +2,16 @@ package de.nike.extramodules2.entities;
 
 import com.brandon3055.draconicevolution.init.DEContent;
 import de.nike.extramodules2.ExtraModules2;
+import de.nike.extramodules2.entities.astralguardian.AstralGuardianEntity;
 import de.nike.extramodules2.entities.projectiles.DraconicBulletEntity;
+import de.nike.extramodules2.entities.projectiles.DraconicLightning;
 import de.nike.extramodules2.entities.projectiles.DraconicLightningChain;
+import de.nike.extramodules2.entities.projectiles.GuardianChaserProjectileEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
@@ -28,6 +31,15 @@ public class EMEntities {
                     .build("draconic_lightning_chain")
             );
 
+    public static Supplier<EntityType<DraconicLightning>> DRACONIC_LIGHTNING=
+            ENTITY_TYPES.register("draconic_lightning", () -> EntityType.Builder.of(DraconicLightning::new, MobCategory.MISC)
+                    .sized(0F, 0F)
+                    .clientTrackingRange(16)
+                    .noSave()
+                    .updateInterval(1)
+                    .build("draconic_lightning")
+            );
+
     public static Supplier<EntityType<DraconicBulletEntity>> DRACONIC_BULLET =
             ENTITY_TYPES.register("draconic_bullet", () -> EntityType.Builder.of(DraconicBulletEntity::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F)
@@ -37,8 +49,26 @@ public class EMEntities {
                     .build("draconic_bullet")
             );
 
+    public static Supplier<EntityType<GuardianChaserProjectileEntity>> GUARDIAN_CHASER = ENTITY_TYPES.register("guardian_chaser", () -> EntityType.Builder.of(GuardianChaserProjectileEntity::new, MobCategory.MISC)
+            .fireImmune()
+            .sized(2.0F, 2.0F)
+            .clientTrackingRange(20)
+            .noSave()
+            .build("guardian_chaser")
+    );
+
+    public static DeferredHolder<EntityType<?>, EntityType<AstralGuardianEntity>> ASTRAL_GUARDIAN =
+            ENTITY_TYPES.register("astral_guardian",
+                    () -> EntityType.Builder
+                            .of(AstralGuardianEntity::new, MobCategory.MONSTER)
+                            .sized(1, 2.0F)
+                            .clientTrackingRange(16)
+                            .updateInterval(1)
+                            .build("astral_guardian"));
+
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);
+
     }
 
 }

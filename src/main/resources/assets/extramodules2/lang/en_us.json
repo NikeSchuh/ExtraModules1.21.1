@@ -60,10 +60,21 @@
   "item.extramodules2.item_chaotic_homing": "Chaotic Bullet Homing Module",
 
   "item.extramodules2.item_chaotic_super_undying": "Chaotic Super Undying Module",
+  "item.extramodules2.item_astral_undying": "Astral Undying Module",
+  "item.extramodules2.item_astral_speed": "Astral Speed Module",
+  "item.extramodules2.item_astral_aoe": "Astral AOE Module",
+
+  "item.extramodules2.item_wyvern_air_speed": "Wyvern Air Speed Module",
+  "item.extramodules2.item_draconic_air_speed": "Draconic Air Speed Module",
+
   "item.extramodules2.item_chaotic_large_shield_recovery": "Chaotic Large Shield Recovery Module",
   "item.extramodules2.item_chaotic_huge_shield_recovery": "Chaotic Huge Shield Recovery Module",
   "item.extramodules2.item_chaotic_huge_shield_capacity": "Chaotic Huge Shield Capacity",
-  "item.extramodules2.item_chaotic_large_energy": "Chaotic Large Energy Module",
+  "item.extramodules2.item_astral_energy": "Astral Energy Module",
+  "item.extramodules2.item_astral_energy_link": "Octodimensional Energy Entangloporter",
+  "item.extramodules2.item_astral_shield_capacity": "Astral Shield Capacity Module",
+  "item.extramodules2.item_astral_large_shield_capacity": "Astral Large Shield Capacity Module",
+  "item.extramodules2.item_astral_huge_shield_capacity": "Astral Huge Shield Capacity Module",
 
   "module_type.draconicevolution.oxygen_storage.name": "Oxygen Storage",
   "module_type.draconicevolution.potion_curer.name": "Potion Curer",
@@ -72,6 +83,7 @@
   "module_type.draconicevolution.effect.name": "Effect",
   "module_type.draconicevolution.pistol_homing.name": "Pistol Homing",
   "module_type.draconicevolution.pistol.name": "Pistol",
+  "module_type.draconicevolution.air_speed.name": "Air Speed",
 
   "module.extramodules2.oxygen_storage.oxygen_storage": "Oxygen Storage",
   "module.extramodules2.oxygen_storage.refill_rate": "Refill Rate",

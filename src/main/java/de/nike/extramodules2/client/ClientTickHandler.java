@@ -11,11 +11,11 @@ import net.neoforged.neoforge.common.NeoForge;
 public class ClientTickHandler {
 
     public static float time;
-    private static final long startTime = System.currentTimeMillis();
+    private static final long startTime = System.nanoTime();
 
     @OnlyIn(Dist.CLIENT)
     public static void onRender(RenderFrameEvent.Pre event) {
-        time = (System.currentTimeMillis() - startTime) / 1000F;
+        time = (System.nanoTime() - startTime) / 1000_000_000F;
     }
 
 }

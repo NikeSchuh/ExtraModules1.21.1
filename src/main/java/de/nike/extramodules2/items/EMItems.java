@@ -33,6 +33,9 @@ public class EMItems {
     public static final DeferredItem<Item> COSMIC_CORE = ITEMS.register("cosmic_core", () -> new Item(new Item.Properties()
             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)));
 
+    public static final DeferredItem<Item> ASTRALIUM_INGOT = ITEMS.register("astralium_ingot", () -> new Item(new Item.Properties()
+            .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)));
+
     public static final DeferredItem<Item> WYVERN_EFFECT_NECKLACE = ITEMS.register("wyvern_effect_necklace", () -> new EffectNecklace((TechProperties) new TechProperties(TechLevel.WYVERN).stacksTo(1), 3, 3));
     public static final DeferredItem<Item> DRACONIC_EFFECT_NECKLACE = ITEMS.register("draconic_effect_necklace", () -> new EffectNecklace((TechProperties) new TechProperties(TechLevel.DRACONIC).stacksTo(1), 4, 4));
     public static final DeferredItem<Item> CHAOTIC_EFFECT_NECKLACE = ITEMS.register("chaotic_effect_necklace", () -> new EffectNecklace((TechProperties) new TechProperties(TechLevel.CHAOTIC).stacksTo(1), 5, 5));

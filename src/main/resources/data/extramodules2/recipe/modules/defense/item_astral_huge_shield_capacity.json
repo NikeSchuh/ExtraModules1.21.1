@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "ABA",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "extramodules2:item_astral_large_shield_capacity"
+    },
+    "A": {
+      "item": "extramodules2:cosmic_core"
+    },
+    "B": {
+      "item": "extramodules2:superior_module_core"
+    }
+  },
+  "result": {
+    "id": "extramodules2:item_astral_huge_shield_capacity",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AWA",
+    "#B#",
+    "ACA"
+  ],
+  "key": {
+    "A": {
+      "item": "draconicevolution:awakened_draconium_ingot"
+    },
+    "W": {
+      "item": "draconicevolution:awakened_core"
+    },
+    "#": {
+      "item": "draconicevolution:large_chaos_frag"
+    },
+    "B": {
+      "item": "draconicevolution:item_chaotic_shield_capacity"
+    },
+    "C": {
+      "item": "draconicevolution:chaotic_core"
+    }
+  },
+  "result": {
+    "id": "extramodules2:item_astral_shield_capacity",
+    "count": 1
+  }
+}
