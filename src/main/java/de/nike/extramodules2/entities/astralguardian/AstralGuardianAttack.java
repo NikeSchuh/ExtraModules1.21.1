@@ -3,6 +3,7 @@ package de.nike.extramodules2.entities.astralguardian;
 public class AstralGuardianAttack {
 
     protected final AstralGuardianEntity guardian;
+    protected int tickCount = 0;
 
     public AstralGuardianAttack(AstralGuardianEntity entity) {
         this.guardian = entity;
@@ -17,6 +18,10 @@ public class AstralGuardianAttack {
     }
 
     public void serverTick() {
+        tickCount++;
+    }
+
+    public void clientTick() {
 
     }
 }

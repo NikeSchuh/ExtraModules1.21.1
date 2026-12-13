@@ -156,5 +156,8 @@
   "effect.extramodules2.chaos_poisoning": "Chaos Poisoning",
 
   "death.attack.draconic_lightning_chain": "%1$s was obliterated by draconic lightning from %2$s",
-  "death.attack.chaos_poisoning": "%1$s was liquefied by chaos"
+  "death.attack.astral_guardian": "%1$s was subatomically disassembled by %2$s",
+  "death.attack.chaos_poisoning": "%1$s was liquefied by chaos",
+
+  "entity.extramodules2.astral_guardian": "Astral Guardian"
 }

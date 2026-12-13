@@ -37,6 +37,9 @@ public class ExtraModules2Client {
         EntityRenderers.register(EMEntities.DRACONIC_LIGHTNING.get(), DraconicLightningRenderer::new);
         EntityRenderers.register(EMEntities.GUARDIAN_CHASER.get(), GuardianChaserProjectileRenderer::new);
         EntityRenderers.register(EMEntities.ASTRAL_GUARDIAN.get(), AstralGuardianRenderer::new);
+        EntityRenderers.register(EMEntities.ASTRAL_PROJECTILE.get(), AstralProjectileRenderer::new);
+        EntityRenderers.register(EMEntities.ASTRAL_LIGHTNING.get(), AstralLightningRenderer::new);
+        EntityRenderers.register(EMEntities.ASTRAL_GUARDIAN_BEAM.get(), AstralGuardianBeamRenderer::new);
 
         AstralModuleRenderer astralModuleRenderer = new AstralModuleRenderer();
 
@@ -49,6 +52,7 @@ public class ExtraModules2Client {
         EMModuleRenderer.registerCustomRenderer(EMModules.astralShieldCapacity.get(), astralModuleRenderer);
         EMModuleRenderer.registerCustomRenderer(EMModules.astralLargeShieldCapacity.get(), astralModuleRenderer);
         EMModuleRenderer.registerCustomRenderer(EMModules.astralHugeShieldCapacity.get(), astralModuleRenderer);
+
     }
 
     @SubscribeEvent

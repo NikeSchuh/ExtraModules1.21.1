@@ -1,4 +1,6 @@
-package de.nike.extramodules2.entities.astralguardian;
+package de.nike.extramodules2.entities.astralguardian.movement;
+
+import de.nike.extramodules2.entities.astralguardian.AstralGuardianEntity;
 
 public class AstralGuardianMovementPattern {
 

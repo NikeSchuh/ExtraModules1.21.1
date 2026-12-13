@@ -4,11 +4,12 @@ import codechicken.lib.packet.ICustomPacketHandler;
 import codechicken.lib.packet.PacketCustom;
 import de.nike.extramodules2.entities.EMEntities;
 import de.nike.extramodules2.entities.projectiles.DraconicLightningChain;
-import de.nike.extramodules2.modules.entities.defensebrain.EyeMode;
 import de.nike.extramodules2.utils.ModuleHostFinder;
+import de.nike.extramodules2.utils.ParticleEffectUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.phys.Vec3;
 
 public class ClientPacketHandler implements ICustomPacketHandler.IClientPacketHandler {
     @Override
@@ -32,7 +33,7 @@ public class ClientPacketHandler implements ICustomPacketHandler.IClientPacketHa
               //      brainEntity.clientChangeRageMode(rageMode);
                 });
             break;
-            case ModuleProtocol.S_ADD_CHAIN:
+            case ModuleProtocol.S_ADD_CHAIN: {
                 double x = packetCustom.readDouble();
                 double y = packetCustom.readDouble();
                 double z = packetCustom.readDouble();
@@ -54,7 +55,20 @@ public class ClientPacketHandler implements ICustomPacketHandler.IClientPacketHa
 
                 level.addEntity(lightningChain);
                 break;
+            }
+            case ModuleProtocol.S_PARTICLE_GLOBE: {
+                ClientLevel level = Minecraft.getInstance().level;
 
+                if(level == null) return;
+
+                Vec3 center = packetCustom.readVec3d();
+                float radius = packetCustom.readFloat();
+                float density = packetCustom.readFloat();
+
+                ParticleEffectUtils.particleGlobe(level, center, radius, density, ParticleTypes.LARGE_SMOKE);
+
+                break;
+            }
         }
     }
 }

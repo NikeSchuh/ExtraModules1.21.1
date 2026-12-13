@@ -6,7 +6,9 @@ import de.nike.extramodules2.ExtraModules2;
 import de.nike.extramodules2.entities.projectiles.DraconicLightningChain;
 import de.nike.extramodules2.modules.entities.defensebrain.EyeMode;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 
 public class ModuleNetwork {
@@ -45,6 +47,15 @@ public class ModuleNetwork {
 
         packetCustom.sendToAllAround(chain.blockPosition(), 64F, chain.level().dimension());
     }
+
+    public static void sendParticleGlobe(ServerLevel level, Vec3 center, float radius, float density) {
+        PacketCustom packetCustom = new PacketCustom(CHANNEL, ModuleProtocol.S_PARTICLE_GLOBE, null);
+        packetCustom.writeVec3d(center);
+        packetCustom.writeFloat(radius);
+        packetCustom.writeFloat(density);
+        packetCustom.sendToAllAround(center.x, center.y, center.z, radius, level.dimension());
+    }
+
 
 
     public static void init(IEventBus modEventBus) {

@@ -19,6 +19,7 @@ public class EMShaders {
     public static ShaderInstance galaxyShader;
     public static ShaderInstance shieldShader;
     public static ShaderInstance astralShader;
+    public static ShaderInstance astralBeamShader;
 
     public static void loadShaders(RegisterShadersEvent event) {
         ResourceProvider provider = event.getResourceProvider();
@@ -55,6 +56,17 @@ public class EMShaders {
                     ),
                     shader -> {
                        astralShader = shader;
+                    }
+            );
+
+            event.registerShader(
+                    new ShaderInstance(
+                            provider,
+                            ResourceLocation.fromNamespaceAndPath("minecraft", "astral_beam"),
+                            DefaultVertexFormat.POSITION_TEX
+                    ),
+                    shader -> {
+                        astralBeamShader = shader;
                     }
             );
         } catch (IOException e) {

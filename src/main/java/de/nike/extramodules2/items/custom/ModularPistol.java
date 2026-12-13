@@ -132,7 +132,7 @@ public class ModularPistol extends ModularEnergyItem {
 
 
         if(homing) {
-            EntityHitResult result = EntityHitUtils.getFirstEntityHit(serverLevel, bulletEntity, bulletEntity.position(), player.getLookAngle().normalize(), 100, new AABB(1, 1, 1, -1, -1, -1), (Predicate<Entity>) entity -> !(entity.equals(player)) && !(entity instanceof DraconicBulletEntity) && entity.isAlive() && entity.isAttackable());
+            EntityHitResult result = EntityHitUtils.getFirstEntityHit(serverLevel, bulletEntity, bulletEntity.position(), player.getLookAngle().normalize(), 100, new AABB(1.5, 1.5, 1.5, -1.5, -1.5, -1.5), (Predicate<Entity>) entity -> !(entity.equals(player)) && !(entity instanceof DraconicBulletEntity) && entity.isAlive() && entity.isAttackable());
             if(result != null) bulletEntity.setTargetEntity(result.getEntity());
             bulletEntity.setSpeedMult(projectileData.velocity() + 1);
         }
